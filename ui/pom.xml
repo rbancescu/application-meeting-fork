@@ -82,11 +82,15 @@
       <type>xar</type>
       <scope>runtime</scope>
     </dependency>
+    <!-- Needed for the 'database' mail listener used to send the invitations. Optional because the WAR only has
+         xwiki-platform-legacy-mail-send-storage, which doesn't declare this module as a feature, so offline installs
+         would fail. The legacy module provides the same code. -->
     <dependency>
       <groupId>org.xwiki.platform</groupId>
       <artifactId>xwiki-platform-mail-send-storage</artifactId>
       <version>${platform.version}</version>
       <scope>runtime</scope>
+      <optional>true</optional>
     </dependency>
     <dependency>
       <groupId>org.xwiki.platform</groupId>
