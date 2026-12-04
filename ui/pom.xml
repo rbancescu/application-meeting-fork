@@ -82,9 +82,11 @@
       <type>xar</type>
       <scope>runtime</scope>
     </dependency>
-    <!-- Needed for the 'database' mail listener used to send the invitations. Optional because the WAR only has
-         xwiki-platform-legacy-mail-send-storage, which doesn't declare this module as a feature, so offline installs
-         would fail. The legacy module provides the same code. -->
+    <!-- Needed to send the meeting invitations.
+         The XWiki WAR has the same code, in xwiki-platform-legacy-mail-send-storage, but the Extension Manager doesn't
+         see it as xwiki-platform-mail-send-storage (https://jira.xwiki.org/browse/XWIKI-26231). Optional, so that the
+         Extension Manager skips it when it can't download it (offline) instead of failing the install.
+         Can be made required again once the minimum XWiki version of Meeting includes the fix for XWIKI-26231. -->
     <dependency>
       <groupId>org.xwiki.platform</groupId>
       <artifactId>xwiki-platform-mail-send-storage</artifactId>
